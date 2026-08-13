@@ -38,7 +38,7 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/<你的用户名>/ask_assistant.git
+git clone https://github.com/at15535377922-stack/ask_assistant.git
 cd ask_assistant
 ```
 
