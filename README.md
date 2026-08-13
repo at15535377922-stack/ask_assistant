@@ -30,10 +30,18 @@
 
 ### 环境要求
 
-- **Python** ≥ 3.11
+- **Python** ≥ 3.11（代码使用了 `tomllib` 和新式类型语法）
 - **操作系统** — Windows（已测试）/ macOS / Linux
 - **摄像头** — 内置或 USB 外接均可
-- **火山方舟 API Key** — [注册并获取](https://console.volcengine.com/ark)
+- **火山方舟账号** — 见下方获取 API Key 的步骤
+
+### 获取火山方舟 API Key
+
+1. 访问 [火山方舟控制台](https://console.volcengine.com/ark) 注册/登录
+2. 进入「模型广场」，搜索视觉模型（如 `doubao-seed`），点击「开通」
+3. 进入「API Key 管理」页面，创建一个新的 API Key 并复制保存
+
+> API Key 等同于调用凭证，请妥善保管，不要提交到 Git 或分享给他人。
 
 ### 1. 克隆项目
 
@@ -58,23 +66,33 @@ pip install -r requirements.txt
 
 ### 3. 配置 API Key
 
-首次运行会自动生成 `config.toml`。你可以手动复制模板：
+> 首次运行 `python main.py` 时会自动从模板生成 `config.toml`，也可以提前手动复制：
 
 ```bash
+# Windows (PowerShell)
+Copy-Item config.example.toml config.toml
+
+# macOS / Linux
 cp config.example.toml config.toml
 ```
 
-编辑 `config.toml`，填入你的 API Key：
+用任意文本编辑器打开 `config.toml`，填入你的 API Key：
 
 ```toml
 [model]
-api_key = "你的火山方舟 API Key"
+api_key = "粘贴你从方舟控制台复制的 API Key"
 name = "doubao-seed-2-1-pro-260628"
 ```
 
+> **关于模型 ID**：`name` 必须是带版本号的完整 ID（如 `doubao-seed-2-1-pro-260628`），
+> 不能只写系列名（如 `doubao`），否则会报 404。
+> 可在方舟控制台「模型广场 → 视觉理解」中查看完整 ID，
+> 也可以使用已部署的接入点 ID（`ep-xxx`）。
+
 > 也可以通过环境变量设置，不必写在文件里：
 > ```bash
-> set ARK_API_KEY=你的APIKey        # Windows
+> set ARK_API_KEY=你的APIKey        # Windows CMD
+> $env:ARK_API_KEY="你的APIKey"      # Windows PowerShell
 > export ARK_API_KEY=你的APIKey      # macOS / Linux
 > ```
 
@@ -196,17 +214,34 @@ ask_assistant/
 
 ## 常见问题
 
+### 安装依赖时报错
+
+- 确认 Python 版本 ≥ 3.11：`python --version`
+- 确认虚拟环境已激活：终端提示符前应有 `(.venv)`
+- Windows 如提示 `python` 不是可识别命令，去 [python.org](https://www.python.org/downloads/) 下载安装，**勾选 Add to PATH**
+- PySide6 安装较慢（约 200MB），耐心等待即可
+
 ### 摄像头打不开
 
 - 检查设备是否被其他程序占用（相机、会议软件、浏览器）
 - Windows 用户确认「设置 → 隐私和安全性 → 相机」中已允许桌面应用访问
-- 在 `config.toml` 中调整 `[camera].index`，或启动后在界面左上角下拉框切换
+- 在 `config.toml` 中调整 `[camera].index`（内置通常是 0，USB 外接一般是 1 或 2），或启动后在界面左上角下拉框切换
+
+### 启动后弹窗提示「缺少 API Key」
+
+- 按步骤 3 在 `config.toml` 中填写 `api_key`，或设置环境变量 `ARK_API_KEY`
+- 填好后需要**重启程序**才能生效
 
 ### 模型返回 404
 
-- 方舟要求填写**带版本号的完整模型 ID**（如 `doubao-seed-2-1-pro-260628`）
-- 使用 `arkcli models search vision` 查询正确的模型 ID
-- 或使用已部署的接入点 ID（`ep-xxx`）
+- 方舟要求填写**带版本号的完整模型 ID**（如 `doubao-seed-2-1-pro-260628`），光写系列名会 404
+- 去方舟控制台「模型广场 → 视觉理解」复制完整 ID，更新 `config.toml` 的 `[model].name`
+- 如果使用接入点 ID（`ep-xxx`），确认该接入点已启动（状态为 Running）
+
+### 模型返回 401
+
+- API Key 无效或已过期，去方舟控制台重新生成一个
+- 确认复制时没有多余的空格或换行
 
 ### 识别准确率不高
 
