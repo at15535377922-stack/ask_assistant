@@ -1,0 +1,9 @@
+# API Key 和本地配置不要提交
+config.toml
+
+# 拍摄存档
+captures/
+
+.venv/
+__pycache__/
+*.py[cod]

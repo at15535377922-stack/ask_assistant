@@ -1,0 +1,87 @@
+# 搜题助手配置文件
+#
+# 复制本文件为 config.toml 后按需修改。
+# config.toml 已被 .gitignore 忽略，可以安全地写入 API Key。
+
+[model]
+# 火山方舟 API Key。留空则回退读取环境变量 ARK_API_KEY。
+api_key = ""
+
+# 方舟 OpenAI 兼容端点。默认北京区。
+base_url = "https://ark.cn-beijing.volces.com/api/v3"
+
+# 视觉理解模型的完整 ID（必须带版本号后缀），或者已部署的接入点 ID（ep-xxxxx）。
+# 获取方式：arkcli models search vision
+# 或在方舟控制台「模型广场」中查看。
+name = "doubao-seed-2-1-pro-260628"
+
+# 采样温度。搜题场景建议偏低以保证稳定。
+temperature = 0.2
+
+# 单次回答最大 token 数。
+max_tokens = 4096
+
+# 单次请求超时（秒）。
+timeout = 120
+
+# Shift 键循环切换的模型列表（逗号分隔）。留空或只写一个时 Shift 不会有反应。
+# 每一项可以是裸的模型 ID，也可以写成「显示名=模型ID」——接入点 ID 太长，
+# 起个名字顶栏上更好认。上面的 name 会自动作为第一项加进来。
+# 示例：model_names = "快速=ep-xxxxx, 深度思考=doubao-seed-1-6-thinking-250715"
+model_names = ""
+
+
+[camera]
+# 摄像头设备索引。0 通常是内置摄像头，USB 外接摄像头一般是 1 或 2。
+# 启动后也可以在界面左上角的下拉框里实时切换。
+# 这个索引打不开时程序会自动找一个能用的，并在底栏提示实际用的是哪个。
+index = 0
+
+# 采集分辨率。题目文字较小时建议 1920x1080，可显著提升识别率。
+width = 1920
+height = 1080
+
+# 采集帧率。
+fps = 30
+
+
+[capture]
+# 发送给模型前，把图片长边缩放到该像素值。
+# 太小会看不清文字，太大会浪费 token 并变慢。1600 左右是较好的平衡点。
+max_edge = 1600
+
+# 发送图片的 JPEG 质量（1-100）。
+jpeg_quality = 88
+
+# 是否把每次拍摄的原图存到 captures/ 目录，便于排查识别问题。
+save_captures = true
+
+# 发送前自动增强图像对比度（CLAHE），对暗光和铅笔字效果明显。
+enhance_contrast = true
+
+# 发送前自动锐化（USM），让模糊的文字边缘更清晰。
+enhance_sharpen = true
+
+# 一次最多能攒多少张照片一起发送（空格连拍，回车发送）。上限 12。
+# 张数越多 token 消耗越大，一道题一般 2-3 张就够。
+max_images = 6
+
+
+[history]
+# 最多保留多少条搜题记录（进程内记忆，退出后清空）。
+max_entries = 50
+
+# 是否在历史记录中保存原始 JPEG（占内存但支持回看/重试）。
+save_jpeg = true
+
+
+[ui]
+# 答案区字号（pt）。运行时可以直接按 + / - 实时调整（范围 12-40），
+# 这里填的是每次启动时的默认值。解析区自动比它小 4pt。
+font_size = 20
+
+# 拍照后左侧是否冻结显示所送出的那一帧（松开后自动恢复预览）。
+freeze_on_capture = true
+
+# 是否在摄像头画面上显示取景引导线（四角 L 形 + 虚线框）。
+show_guide = true
